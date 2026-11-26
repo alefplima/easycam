@@ -1,6 +1,6 @@
 # EasyCam
 
-[![Maven Central](https://img.shields.io/maven-central/v/br.com.keysed/easycam)](https://central.sonatype.com/artifact/br.com.keysed/easycam)
+[![Maven Central](https://img.shields.io/maven-metadata/v.svg?metadataUrl=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fbr%2Fcom%2Fkeysed%2Feasycam%2Fmaven-metadata.xml&label=maven-central)](https://central.sonatype.com/artifact/br.com.keysed/easycam)
 
 Câmera e galeria no Android com uma linha. A EasyCam junta o que todo app precisa para receber uma foto:
 
