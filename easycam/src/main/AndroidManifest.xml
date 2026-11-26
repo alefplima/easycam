@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Este provider é mesclado no Manifest de quem usa a biblioteca: o app não precisa declarar nada. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="br.com.keysed.easycam.EasyCamFileProvider"
+            android:authorities="${applicationId}.easycam"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/easycam_paths" />
+        </provider>
+    </application>
+</manifest>
