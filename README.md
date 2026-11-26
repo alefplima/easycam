@@ -1,5 +1,7 @@
 # EasyCam
 
+[![Maven Central](https://img.shields.io/maven-central/v/br.com.keysed/easycam)](https://central.sonatype.com/artifact/br.com.keysed/easycam)
+
 Câmera e galeria no Android com uma linha. A EasyCam junta o que todo app precisa para receber uma foto:
 
 - **TakePicture**: o app de câmera grava a foto inteira (não a miniatura) numa pasta privada do app;
@@ -50,6 +52,16 @@ EasyCam.uriFor = { _, arquivo -> Uri.fromFile(arquivo) }
 ```
 
 O módulo `exemplo` traz um teste que faz o papel da câmera e do Photo Picker.
+
+## Problemas comuns
+
+| Sintoma | Causa e solução |
+|---|---|
+| `IllegalStateException: ... attempting to register while current state is RESUMED` | A `EasyCam` foi criada dentro do clique. Crie como **propriedade** da Activity/Fragment. |
+| `SecurityException` ao abrir a câmera | O app declara `CAMERA` e o usuário não concedeu. Remova `CAMERA` do Manifest. |
+| `onCancel` chamado direto, sem abrir nada | O aparelho (ou emulador) não tem app de câmera. |
+| `Failed to find configured root` em teste no Windows | Use `EasyCam.uriFor = { _, f -> Uri.fromFile(f) }` no teste (seção acima). |
+| `NullPointerException` no `ImageDecoder` ao testar `setImageURI` | Anote a classe de teste com `@GraphicsMode(GraphicsMode.Mode.NATIVE)`. |
 
 ## Licença
 
